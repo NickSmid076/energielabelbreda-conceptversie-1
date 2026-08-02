@@ -1,0 +1,20 @@
+# Copy this file to .dev.vars and fill in real values for local development.
+# .dev.vars is gitignored — never commit real secrets.
+#
+# In production these are set as Cloudflare Pages/Workers project environment
+# variables instead (Settings > Environment Variables), one set per site.
+
+# Directus — shared platform data layer
+DIRECTUS_URL=
+DIRECTUS_TOKEN=
+DIRECTUS_BUSINESS_ID=
+
+# Mollie — this business's payment profile API key
+MOLLIE_API_KEY=
+
+# This site's public URL, used to build Mollie redirect/webhook URLs
+SITE_URL=http://localhost:3000
+
+# Google Workspace SMTP relay
+SMTP_RELAY_USER=
+SMTP_RELAY_PASSWORD=
