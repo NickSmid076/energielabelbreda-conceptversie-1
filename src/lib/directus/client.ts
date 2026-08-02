@@ -7,6 +7,18 @@ function requireEnv(name: string): string {
   return value;
 }
 
-export const directus = createDirectus<DirectusSchema>(requireEnv("DIRECTUS_URL"))
-  .with(staticToken(requireEnv("DIRECTUS_TOKEN")))
-  .with(rest());
+function createConfiguredDirectus() {
+  return createDirectus<DirectusSchema>(requireEnv("DIRECTUS_URL"))
+    .with(staticToken(requireEnv("DIRECTUS_TOKEN")))
+    .with(rest());
+}
+
+let directus: ReturnType<typeof createConfiguredDirectus> | null = null;
+
+export function getDirectus() {
+  if (directus) return directus;
+
+  directus = createConfiguredDirectus();
+
+  return directus;
+}

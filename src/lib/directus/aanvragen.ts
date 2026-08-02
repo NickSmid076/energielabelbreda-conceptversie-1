@@ -1,5 +1,5 @@
 import { createItem } from "@directus/sdk";
-import { directus } from "./client";
+import { getDirectus } from "./client";
 import type { Aanvraag } from "./schema";
 import type { AanvraagFormData } from "@/components/forms/multi-step-request-form/schema";
 
@@ -7,7 +7,7 @@ export async function createAanvraag(
   data: AanvraagFormData,
   businessId: string
 ): Promise<Aanvraag> {
-  return directus.request(
+  return getDirectus().request(
     createItem("aanvragen", {
       business: businessId,
       postcode: data.postcode,

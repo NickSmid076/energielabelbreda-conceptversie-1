@@ -1,5 +1,5 @@
 import { createItem, readItem, readItems, updateItem } from "@directus/sdk";
-import { directus } from "./client";
+import { getDirectus } from "./client";
 import type { Order, OrderStatus } from "./schema";
 import type { CartItem } from "@/types/cart";
 
@@ -17,7 +17,7 @@ export interface CreateOrderInput {
 }
 
 export async function createOrder(input: CreateOrderInput): Promise<Order> {
-  return directus.request(
+  return getDirectus().request(
     createItem("orders", {
       business: input.businessId,
       order_number: input.orderNumber,
@@ -39,21 +39,21 @@ export async function updateOrderMolliePaymentId(
   orderId: string,
   molliePaymentId: string
 ): Promise<void> {
-  await directus.request(updateItem("orders", orderId, { mollie_payment_id: molliePaymentId }));
+  await getDirectus().request(updateItem("orders", orderId, { mollie_payment_id: molliePaymentId }));
 }
 
 export async function updateOrderStatus(orderId: string, status: OrderStatus): Promise<void> {
-  await directus.request(updateItem("orders", orderId, { status }));
+  await getDirectus().request(updateItem("orders", orderId, { status }));
 }
 
 export async function getOrderById(orderId: string): Promise<Order> {
-  return directus.request(readItem("orders", orderId));
+  return getDirectus().request(readItem("orders", orderId));
 }
 
 export async function findOrderByMolliePaymentId(
   molliePaymentId: string
 ): Promise<Order | undefined> {
-  const orders = await directus.request(
+  const orders = await getDirectus().request(
     readItems("orders", {
       filter: { mollie_payment_id: { _eq: molliePaymentId } },
       limit: 1,

@@ -1,5 +1,5 @@
 import { readItem } from "@directus/sdk";
-import { directus } from "./client";
+import { getDirectus } from "./client";
 import type { Business } from "./schema";
 
 let cachedBusiness: Business | null = null;
@@ -15,7 +15,7 @@ export async function getCurrentBusiness(): Promise<Business> {
   const businessId = process.env.DIRECTUS_BUSINESS_ID;
   if (!businessId) throw new Error("Missing required environment variable: DIRECTUS_BUSINESS_ID");
 
-  const business = await directus.request(readItem("businesses", businessId));
+  const business = await getDirectus().request(readItem("businesses", businessId));
   cachedBusiness = business;
   return business;
 }
